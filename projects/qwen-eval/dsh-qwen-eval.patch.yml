@@ -1,0 +1,40 @@
+# dsh patch overlay —— 把 harness 的模型路由指向「Qwen 预览模型评测」端点
+#
+# 用法（不改动你现有的 headless / web profile，纯叠加）：
+#   set QWEN_EVAL_API_KEY=mdp-xxxxxxxx
+#   dsh --profile headless --patch ./dsh-qwen-eval.patch.yml "你的任务描述"
+#
+# 验证配置是否生效（不启动、不发请求）：
+#   dsh --profile headless --patch ./dsh-qwen-eval.patch.yml --dump-config
+
+# 1) 新增一条 provider 路由，指向千问评测网关（OpenAI 兼容）
+- id: llm-pi-ai
+  config:
+    providers:
+      qwen-eval:
+        displayName: Qwen Eval Preview
+        apiKeyEnv: QWEN_EVAL_API_KEY
+        api: openai-completions
+        baseURL: https://qweneval.aliyuncs.com/v1
+        defaultContextWindow: 131072
+        # 2026-09-28 调整：原为 8192。题库批次单步要写 5 个文件，
+        # 模型光推理就烧完 8192 导致 turn/end reason=max-tokens、dsh 退出 1。
+        # 提到 32768，给「推理 + 写文件」留出余量。
+        defaultMaxTokens: 32768
+        models:
+          - id: qwen-latest-series-invite-2609
+            name: Qwen Preview (invite-2609)
+            contextWindow: 131072
+
+# 2) 把默认模型切到被评测模型
+- id: agent-default-model
+  config:
+    provider: qwen-eval
+    model: qwen-latest-series-invite-2609
+
+# 3) 会话轨迹落到本项目目录，且不压缩 —— 生成的 JSONL 可直接按行读，
+#    正好作为「深度/专业评测」要求提交的执行过程数据
+- id: session-persistence-jsonl
+  config:
+    root: C:/Users/SKDD.I5-14600KF-SKDD/Desktop/workbuddy workspace/qwen-eval-2609/sessions
+    compression: none

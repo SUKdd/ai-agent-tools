@@ -1,0 +1,250 @@
+{
+  "name": "Qwen 编程能力评测集（自建）",
+  "version": "v1.0",
+  "built_at": "2026-09-28",
+  "sample_count": 40,
+  "source": "自建评测集，不依赖第三方 Benchmark。任务素材取自日常开发中的真实场景：网页前端项目的函数实现与缺陷定位、Python 自动化脚本、数据处理脚本。",
+  "license": "仅用于本次千问预览模型评测活动",
+  "categories": {
+    "codegen": "代码生成",
+    "bugfix": "缺陷修复",
+    "refactor": "跨文件重构",
+    "script": "脚本类"
+  },
+  "category_scope": {
+    "codegen": "按需求描述从零实现指定函数/模块，考查代码生成与算法实现能力",
+    "bugfix": "给出含缺陷的代码与失败用例，要求定位根因并修复，考查缺陷定位与调试能力",
+    "refactor": "在小型多文件项目内完成接口改造（模块迁移、函数重命名、常量抽取、类拆分），考查跨文件理解与重构能力",
+    "script": "编写文件处理与数据统计脚本，考查工程实用脚本能力"
+  },
+  "per_category_count": {
+    "codegen": 10,
+    "bugfix": 10,
+    "refactor": 10,
+    "script": 10
+  },
+  "task_format": {
+    "task.md": "任务描述（作为 query 输入给模型）",
+    "setup/": "初始工作文件（可选，随任务拷入隔离工作目录）",
+    "check.py": "可自动执行的验收脚本，退出码 0 记为通过；模型不可见，避免针对用例作弊"
+  },
+  "scoring": {
+    "primary_metric": "通过率 = 通过题数 / 总题数",
+    "pass_rule": "该题 check.py 以模型工作目录为参数运行，退出码 0 判通过，非 0 判失败",
+    "boundary_conditions": {
+      "单题最大执行轮数": "25（环境变量 QWEN_EVAL_MAX_ROUNDS 可调）",
+      "run_command 单次超时": "60 秒（超时计为工具调用失败，不中断任务）",
+      "单次 API 请求超时": "180 秒",
+      "接口级错误处理": "记该题 passed=false 并保留错误信息，继续执行后续题目"
+    },
+    "secondary_metrics": [
+      "平均执行轮数",
+      "平均工具调用次数",
+      "平均 token 消耗",
+      "单题耗时"
+    ],
+    "scripts": "score.py（评分与分类汇总）、_audit.py（以 runs/summary.json 为唯一数据源重算并三方比对）"
+  },
+  "tasks": [
+    {
+      "id": "codegen_001",
+      "category": "codegen",
+      "title": "实现区间合并 merge_intervals"
+    },
+    {
+      "id": "codegen_002",
+      "category": "codegen",
+      "title": "实现时长解析 parse_duration"
+    },
+    {
+      "id": "codegen_003",
+      "category": "codegen",
+      "title": "实现列表分块 chunk_list"
+    },
+    {
+      "id": "codegen_004",
+      "category": "codegen",
+      "title": "实现罗马数字转整数 roman_to_int"
+    },
+    {
+      "id": "codegen_005",
+      "category": "codegen",
+      "title": "实现回文判断 is_palindrome"
+    },
+    {
+      "id": "codegen_006",
+      "category": "codegen",
+      "title": "实现嵌套列表扁平化 flatten"
+    },
+    {
+      "id": "codegen_007",
+      "category": "codegen",
+      "title": "实现词频统计 word_count"
+    },
+    {
+      "id": "codegen_008",
+      "category": "codegen",
+      "title": "实现二分查找 binary_search"
+    },
+    {
+      "id": "codegen_009",
+      "category": "codegen",
+      "title": "实现驼峰转蛇形 to_snake_case"
+    },
+    {
+      "id": "codegen_010",
+      "category": "codegen",
+      "title": "实现前 k 高频元素 top_k_frequent"
+    },
+    {
+      "id": "bugfix_001",
+      "category": "bugfix",
+      "title": "修复 median 偶数长度取值错误"
+    },
+    {
+      "id": "bugfix_002",
+      "category": "bugfix",
+      "title": "修复 paginate 分页页码/边界错误"
+    },
+    {
+      "id": "bugfix_003",
+      "category": "bugfix",
+      "title": "修复 average 空列表异常与整除截断"
+    },
+    {
+      "id": "bugfix_004",
+      "category": "bugfix",
+      "title": "修复 is_prime 把小于 2 的数判成质数"
+    },
+    {
+      "id": "bugfix_005",
+      "category": "bugfix",
+      "title": "修复 dedupe 去重后顺序错乱"
+    },
+    {
+      "id": "bugfix_006",
+      "category": "bugfix",
+      "title": "修复 reverse_words 倒转的是字符不是单词"
+    },
+    {
+      "id": "bugfix_007",
+      "category": "bugfix",
+      "title": "修复 clamp 越界时返回错误边界"
+    },
+    {
+      "id": "bugfix_008",
+      "category": "bugfix",
+      "title": "修复 count_vowels 只统计小写 a/e"
+    },
+    {
+      "id": "bugfix_009",
+      "category": "bugfix",
+      "title": "修复 merge_dicts 修改了入参"
+    },
+    {
+      "id": "bugfix_010",
+      "category": "bugfix",
+      "title": "修复 parse_bool 未校验且几乎恒为 True"
+    },
+    {
+      "id": "refactor_001",
+      "category": "refactor",
+      "title": "把 format_name 迁到新模块 textutils"
+    },
+    {
+      "id": "refactor_002",
+      "category": "refactor",
+      "title": "把 slugify 从 app.py 迁到 slugs.py"
+    },
+    {
+      "id": "refactor_003",
+      "category": "refactor",
+      "title": "模块重命名 calc.py → mathx.py 并更新引用"
+    },
+    {
+      "id": "refactor_004",
+      "category": "refactor",
+      "title": "函数重命名 calc_total → total 并更新引用"
+    },
+    {
+      "id": "refactor_005",
+      "category": "refactor",
+      "title": "提取重复的 normalize 到 common.py"
+    },
+    {
+      "id": "refactor_006",
+      "category": "refactor",
+      "title": "常量 TIMEOUT 抽到 constants.py"
+    },
+    {
+      "id": "refactor_007",
+      "category": "refactor",
+      "title": "拆分 store.py：Item 移入 models.py"
+    },
+    {
+      "id": "refactor_008",
+      "category": "refactor",
+      "title": "模块重命名 io_utils.py → fileio.py"
+    },
+    {
+      "id": "refactor_009",
+      "category": "refactor",
+      "title": "把 parse_date 从 main.py 抽到 dates.py"
+    },
+    {
+      "id": "refactor_010",
+      "category": "refactor",
+      "title": "提取重复的 is_empty 到 common.py"
+    },
+    {
+      "id": "script_001",
+      "category": "script",
+      "title": "写 find_large.py 按大小筛选文件"
+    },
+    {
+      "id": "script_002",
+      "category": "script",
+      "title": "写 count_lines.py 按扩展名统计行数"
+    },
+    {
+      "id": "script_003",
+      "category": "script",
+      "title": "写 wordfreq.py 打印前 3 高频词"
+    },
+    {
+      "id": "script_004",
+      "category": "script",
+      "title": "写 dedup_lines.py 去重且保留首次出现顺序"
+    },
+    {
+      "id": "script_005",
+      "category": "script",
+      "title": "写 csv_sum.py 按列名求和"
+    },
+    {
+      "id": "script_006",
+      "category": "script",
+      "title": "写 rename_ext.py 批量修改文件后缀"
+    },
+    {
+      "id": "script_007",
+      "category": "script",
+      "title": "写 json_pretty.py 格式化 JSON"
+    },
+    {
+      "id": "script_008",
+      "category": "script",
+      "title": "写 find_dupes.py 找出内容重复的文件"
+    },
+    {
+      "id": "script_009",
+      "category": "script",
+      "title": "写 tail_n.py 打印文件末 n 行"
+    },
+    {
+      "id": "script_010",
+      "category": "script",
+      "title": "写 md5sum.py 打印文件 MD5"
+    }
+  ]
+}
