@@ -1,0 +1,10 @@
+{
+  "task": "script_001",
+  "category": "script",
+  "passed": true,
+  "rounds": 11,
+  "tool_calls": 10,
+  "tokens": 27654,
+  "elapsed_s": 57.03,
+  "check_output": "全部用例通过"
+}

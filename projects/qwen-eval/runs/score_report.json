@@ -1,0 +1,51 @@
+{
+  "primary_metric": "通过率",
+  "overall": {
+    "n": 40,
+    "passed": 40,
+    "pass_rate": 1.0,
+    "avg_rounds": 9.05,
+    "avg_tool_calls": 9.7,
+    "avg_tokens": 17475.55,
+    "avg_elapsed_s": 41.1
+  },
+  "by_category": {
+    "bugfix": {
+      "n": 10,
+      "passed": 10,
+      "pass_rate": 1.0,
+      "avg_rounds": 8.2,
+      "avg_tool_calls": 8.7,
+      "avg_tokens": 13420.8,
+      "avg_elapsed_s": 33.38
+    },
+    "codegen": {
+      "n": 10,
+      "passed": 10,
+      "pass_rate": 1.0,
+      "avg_rounds": 9.3,
+      "avg_tool_calls": 9.0,
+      "avg_tokens": 22209.4,
+      "avg_elapsed_s": 57.32
+    },
+    "refactor": {
+      "n": 10,
+      "passed": 10,
+      "pass_rate": 1.0,
+      "avg_rounds": 8.7,
+      "avg_tool_calls": 11.7,
+      "avg_tokens": 12936.1,
+      "avg_elapsed_s": 24.07
+    },
+    "script": {
+      "n": 10,
+      "passed": 10,
+      "pass_rate": 1.0,
+      "avg_rounds": 10.0,
+      "avg_tool_calls": 9.4,
+      "avg_tokens": 21335.9,
+      "avg_elapsed_s": 49.63
+    }
+  },
+  "failed_tasks": []
+}

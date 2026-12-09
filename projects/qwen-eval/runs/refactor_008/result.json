@@ -1,0 +1,10 @@
+{
+  "task": "refactor_008",
+  "category": "refactor",
+  "passed": true,
+  "rounds": 8,
+  "tool_calls": 9,
+  "tokens": 9750,
+  "elapsed_s": 17.73,
+  "check_output": "全部用例通过"
+}
