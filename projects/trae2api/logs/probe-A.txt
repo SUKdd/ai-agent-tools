@@ -1,0 +1,8 @@
+﻿STATUS=-1 ELAPSED=0s
+BODY_START
+System.Management.Automation.RuntimeException: Unable to find type [System.Net.Http.HttpCompletionOption].
+   at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)
+   at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)
+   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)
+   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)
+BODY_END

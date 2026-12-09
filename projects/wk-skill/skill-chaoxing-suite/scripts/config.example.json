@@ -1,0 +1,7 @@
+{
+  "port": 9222,
+  "edgePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "userDataDir": "C:\\Users\\你的用户名\\AppData\\Local\\Microsoft\\Edge\\User Data",
+  "workdir": "C:\\Users\\你的用户名\\AppData\\Local\\Temp\\opencode\\xxt_shuake",
+  "courseUrl": "https://mooc1.chaoxing.com/mycourse/studentstudy?chapterId=你的章节&courseId=你的课程&clazzid=你的班级&cpi=你的cpi&enc=你的enc&mooc2=1&hidetype=0&openc=你的openc"
+}
