@@ -1,0 +1,16 @@
+{
+  "account": {
+    "enterpriseId": "7o2d894p7dr0o4",
+    "nickname": "用户7639603532",
+    "uid": "2068596729332228"
+  },
+  "auth": {
+    "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7ImlkIjoiMjA2ODU5NjcyOTMzMjIyOCIsInNvdXJjZSI6InJlZnJlc2hfdG9rZW4iLCJzb3VyY2VfaWQiOiJNSmZoVC1icGFuUlJzUVd0WTAtTU1mYmJ4REFRRDJpUzBoYUhfWEFaUEtJPS4xOGU4ZDVmZjdhOTc4NjlmIiwidGVuYW50X2lkIjoiN28yZDg5NHA3ZHIwbzQiLCJ0eXBlIjoidXNlciJ9LCJleHAiOjE3OTYxMjkzNDQsImlhdCI6MTc5NDkxOTc0OX0.lKrw92YQnSQMmzDsZAVShccrxmaVAqPcqiYIHmsyci8JkvgSXnegghCve44qqDy4sIbCrPLjPvJ1jf4q7L62Z2L-P69zWmKCCaCSaIQlw91JkPMVRayvKsC-2YdCafZUiLaDtHe2B5GrieVAMc71mQ2LpyQI9cb0ufOFN7AJml411767XsGvysbrTnAoZnSvRJ7iyQaEwuEFVBqC7LwLo4dmz664ji8j5IsFISv6cKYsgrEcS71VJOXfpZQqpjJVNY_yXt-XfeTlPqee8Jp44vMVpZAJ_w2EVQXPfs_DMwF7vmyPvOIMKdunn2QTDWRYg4xW9zFVvCf1--hsICorkuvqdyGfiwk6kAc8xKaX2UmEoTk4Y0dTnswXMmIgTjevpSn9HZkwzWqttMZCEG2rhIUKKNqS04TUCPaQKnyKIoM_tkRjql869AERjXNNmoQtDXgq7iMtCJeym9NAt_m8lnjOA7BX6_3A87KfvZ4qzuhUomRPJdmpAUlUWvVNO3Tev8PBnqQG51NSxJ0iJlaj6fU1OuOqkdsxpyjzIOW56JUPdb3TxgPMpgbZd1uzAzi6edtEtV_jk_EP0ehjXOMEwcwzJ426v33TRL0EyDARSSRlhi6k9RVaE9if8WCcm0TJwLTrWkKyuL12rPlUb5s03IGlDZeS_lcmeISpYfBwT7Y",
+    "apiHost": "https://api.trae.com.cn",
+    "deviceId": "7689128033544059",
+    "domain": "trae.cn",
+    "expiresAt": 1796129344,
+    "machineId": "286cb7220a88737b528b5f747861355f",
+    "refreshToken": "MJfhT-bpanRRsQWtY0-MMfbbxDAQD2iS0haH_XAZPKI=.18e8d5ff7a97869f"
+  }
+}

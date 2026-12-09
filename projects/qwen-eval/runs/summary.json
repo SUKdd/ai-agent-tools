@@ -1,0 +1,369 @@
+{
+  "run_at": "2026-09-29 02:58:47",
+  "model": "qwen-latest-series-invite-2609",
+  "total": 40,
+  "passed": 40,
+  "elapsed_total_s": 1646.8,
+  "results": [
+    {
+      "task": "bugfix_001",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 13,
+      "tool_calls": 13,
+      "tokens": 21021,
+      "elapsed_s": 31.47
+    },
+    {
+      "task": "bugfix_002",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 8,
+      "tokens": 15312,
+      "elapsed_s": 34.94
+    },
+    {
+      "task": "bugfix_003",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 10,
+      "tool_calls": 11,
+      "tokens": 16260,
+      "elapsed_s": 34.13
+    },
+    {
+      "task": "bugfix_004",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 7,
+      "tool_calls": 10,
+      "tokens": 12423,
+      "elapsed_s": 85.46
+    },
+    {
+      "task": "bugfix_005",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 5,
+      "tool_calls": 5,
+      "tokens": 7079,
+      "elapsed_s": 24.17
+    },
+    {
+      "task": "bugfix_006",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 6,
+      "tool_calls": 6,
+      "tokens": 7837,
+      "elapsed_s": 17.88
+    },
+    {
+      "task": "bugfix_007",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 6,
+      "tool_calls": 6,
+      "tokens": 8660,
+      "elapsed_s": 19.3
+    },
+    {
+      "task": "bugfix_008",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 9,
+      "tool_calls": 9,
+      "tokens": 14126,
+      "elapsed_s": 26.61
+    },
+    {
+      "task": "bugfix_009",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 5,
+      "tool_calls": 5,
+      "tokens": 5787,
+      "elapsed_s": 15.1
+    },
+    {
+      "task": "bugfix_010",
+      "category": "bugfix",
+      "passed": true,
+      "rounds": 13,
+      "tool_calls": 14,
+      "tokens": 25703,
+      "elapsed_s": 44.7
+    },
+    {
+      "task": "codegen_001",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "tokens": 19950,
+      "elapsed_s": 45.63
+    },
+    {
+      "task": "codegen_002",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 10,
+      "tool_calls": 9,
+      "tokens": 36460,
+      "elapsed_s": 122.5
+    },
+    {
+      "task": "codegen_003",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 9,
+      "tool_calls": 8,
+      "tokens": 14668,
+      "elapsed_s": 44.22
+    },
+    {
+      "task": "codegen_004",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 9,
+      "tool_calls": 10,
+      "tokens": 26160,
+      "elapsed_s": 67.33
+    },
+    {
+      "task": "codegen_005",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 10,
+      "tool_calls": 13,
+      "tokens": 27211,
+      "elapsed_s": 56.86
+    },
+    {
+      "task": "codegen_006",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 11,
+      "tool_calls": 10,
+      "tokens": 24282,
+      "elapsed_s": 53.01
+    },
+    {
+      "task": "codegen_007",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 9,
+      "tool_calls": 8,
+      "tokens": 13792,
+      "elapsed_s": 35.25
+    },
+    {
+      "task": "codegen_008",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 12,
+      "tool_calls": 11,
+      "tokens": 28975,
+      "elapsed_s": 72.99
+    },
+    {
+      "task": "codegen_009",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "tokens": 16160,
+      "elapsed_s": 44.76
+    },
+    {
+      "task": "codegen_010",
+      "category": "codegen",
+      "passed": true,
+      "rounds": 7,
+      "tool_calls": 7,
+      "tokens": 14436,
+      "elapsed_s": 30.65
+    },
+    {
+      "task": "refactor_001",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 13,
+      "tokens": 11212,
+      "elapsed_s": 21.92
+    },
+    {
+      "task": "refactor_002",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 11,
+      "tokens": 11315,
+      "elapsed_s": 24.64
+    },
+    {
+      "task": "refactor_003",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 9,
+      "tool_calls": 13,
+      "tokens": 12932,
+      "elapsed_s": 22.64
+    },
+    {
+      "task": "refactor_004",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 5,
+      "tool_calls": 8,
+      "tokens": 5620,
+      "elapsed_s": 15.69
+    },
+    {
+      "task": "refactor_005",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 9,
+      "tool_calls": 12,
+      "tokens": 13503,
+      "elapsed_s": 23.54
+    },
+    {
+      "task": "refactor_006",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 12,
+      "tool_calls": 16,
+      "tokens": 19890,
+      "elapsed_s": 34.8
+    },
+    {
+      "task": "refactor_007",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 11,
+      "tool_calls": 14,
+      "tokens": 18417,
+      "elapsed_s": 30.54
+    },
+    {
+      "task": "refactor_008",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 9,
+      "tokens": 9750,
+      "elapsed_s": 17.73
+    },
+    {
+      "task": "refactor_009",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 7,
+      "tool_calls": 8,
+      "tokens": 8218,
+      "elapsed_s": 17.97
+    },
+    {
+      "task": "refactor_010",
+      "category": "refactor",
+      "passed": true,
+      "rounds": 10,
+      "tool_calls": 13,
+      "tokens": 18504,
+      "elapsed_s": 31.28
+    },
+    {
+      "task": "script_001",
+      "category": "script",
+      "passed": true,
+      "rounds": 11,
+      "tool_calls": 10,
+      "tokens": 27654,
+      "elapsed_s": 57.03
+    },
+    {
+      "task": "script_002",
+      "category": "script",
+      "passed": true,
+      "rounds": 7,
+      "tool_calls": 6,
+      "tokens": 15889,
+      "elapsed_s": 65.76
+    },
+    {
+      "task": "script_003",
+      "category": "script",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "tokens": 13379,
+      "elapsed_s": 30.27
+    },
+    {
+      "task": "script_004",
+      "category": "script",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "tokens": 14343,
+      "elapsed_s": 42.0
+    },
+    {
+      "task": "script_005",
+      "category": "script",
+      "passed": true,
+      "rounds": 10,
+      "tool_calls": 9,
+      "tokens": 18616,
+      "elapsed_s": 38.58
+    },
+    {
+      "task": "script_006",
+      "category": "script",
+      "passed": true,
+      "rounds": 13,
+      "tool_calls": 15,
+      "tokens": 33820,
+      "elapsed_s": 80.52
+    },
+    {
+      "task": "script_007",
+      "category": "script",
+      "passed": true,
+      "rounds": 10,
+      "tool_calls": 9,
+      "tokens": 18353,
+      "elapsed_s": 34.47
+    },
+    {
+      "task": "script_008",
+      "category": "script",
+      "passed": true,
+      "rounds": 13,
+      "tool_calls": 12,
+      "tokens": 31099,
+      "elapsed_s": 62.96
+    },
+    {
+      "task": "script_009",
+      "category": "script",
+      "passed": true,
+      "rounds": 8,
+      "tool_calls": 8,
+      "tokens": 16383,
+      "elapsed_s": 44.13
+    },
+    {
+      "task": "script_010",
+      "category": "script",
+      "passed": true,
+      "rounds": 12,
+      "tool_calls": 11,
+      "tokens": 23823,
+      "elapsed_s": 40.55
+    }
+  ]
+}
