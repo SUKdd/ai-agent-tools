@@ -1,0 +1,10 @@
+{
+  "task": "bugfix_003",
+  "category": "bugfix",
+  "passed": true,
+  "rounds": 10,
+  "tool_calls": 11,
+  "tokens": 16260,
+  "elapsed_s": 34.13,
+  "check_output": "全部用例通过"
+}

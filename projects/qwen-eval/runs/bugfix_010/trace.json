@@ -1,0 +1,407 @@
+{
+  "model": "qwen-latest-series-invite-2609",
+  "base_url": "https://qweneval.aliyuncs.com/v1",
+  "max_rounds": 25,
+  "started_at": "2026-09-29 02:36:09",
+  "rounds": [
+    {
+      "round": 1,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "list_dir",
+          "arguments": {
+            "path": "."
+          },
+          "ok": true,
+          "result": "boolparse.py",
+          "elapsed_s": 0.0
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "boolparse.py"
+          },
+          "ok": true,
+          "result": "def parse_bool(s):\n    return s != 'false'\n",
+          "elapsed_s": 0.0
+        }
+      ],
+      "usage": {
+        "completion_tokens": 65,
+        "completion_tokens_details": {
+          "reasoning_tokens": 11,
+          "text_tokens": 65
+        },
+        "prompt_tokens": 750,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 750
+        },
+        "total_tokens": 815
+      },
+      "elapsed_s": 1.47
+    },
+    {
+      "round": 2,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "write_file",
+          "arguments": {
+            "path": "boolparse.py",
+            "content": "\"\"\"Simple boolean string parsing with strict validation.\"\"\"\n\n_TRUE_VALUES = frozenset({'true', '1', 'yes'})\n_FALSE_VALUES = frozenset({'false', '0', 'no'})\n\n\ndef parse_bool(s):\n    \"\"\"Parse a string into a bool.\n\n    Surrounding whitespace is stripped and matching is case-insensitive:\n    ``true``/``1``/``yes`` -> ``True``; ``false``/``0``/``no`` -> ``False``.\n\n    Any other input (including the empty string) raises ``ValueError``.\n    \"\"\"\n    if not isinstance(s, str):\n        raise ValueError('expected a string, got {!r}'.format(type(s).__name__))\n\n    value = s.strip().lower()\n\n    if value in _TRUE_VALUES:\n        return True\n    if value in _FALSE_VALUES:\n        return False\n\n    raise ValueError('invalid boolean string: {!r}'.format(s))\n"
+          },
+          "ok": true,
+          "result": "已写入 boolparse.py（754 字节）",
+          "elapsed_s": 0.0
+        }
+      ],
+      "usage": {
+        "completion_tokens": 347,
+        "completion_tokens_details": {
+          "reasoning_tokens": 103,
+          "text_tokens": 347
+        },
+        "prompt_tokens": 840,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 840
+        },
+        "total_tokens": 1187
+      },
+      "elapsed_s": 5.88
+    },
+    {
+      "round": 3,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "python3 - <<'EOF'\nfrom boolparse import parse_bool\n\nok = ['true', 'TRUE', 'True', '1', 'yes', 'YeS', ' true ', '\\t1\\n']\nbad = ['false', 'FALSE', '0', 'no', 'No', ' false\\n']\nerr = ['', '  ', 'tru', 'maybe', '2', 'none', None, 1, True, [], 'true false']\n\nfor v in ok:\n    assert parse_bool(v) is True, v\nfor v in bad:\n    assert parse_bool(v) is False, v\nfor v in err:\n    try:\n        r = parse_bool(v)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError('no ValueError for %r -> %r' % (v, r))\n\nprint('all checks passed')\nEOF"
+          },
+          "ok": true,
+          "result": "exit=1\n<< was unexpected at this time.\n",
+          "elapsed_s": 0.01
+        }
+      ],
+      "usage": {
+        "completion_tokens": 273,
+        "completion_tokens_details": {
+          "reasoning_tokens": 55,
+          "text_tokens": 273
+        },
+        "prompt_tokens": 1111,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 1111
+        },
+        "total_tokens": 1384
+      },
+      "elapsed_s": 4.95
+    },
+    {
+      "round": 4,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "python -c \"from boolparse import parse_bool; ok=['true','TRUE','True','1','yes','YeS',' true ','\\t1\\n']; bad=['false','FALSE','0','no','No',' false\\n']; err=['','  ','tru','maybe','2','none',None,1,True,[],'true false']; assert all(parse_bool(v) is True for v in ok); assert all(parse_bool(v) is False for v in bad); [ (lambda v: [parse_bool(v)])(v) for v in [] ]; import sys; res=[]; [res.append(v) for v in err if not _raises(v)] if False else None; print('ok/bad passed')\""
+          },
+          "ok": true,
+          "result": "exit=0\nok/bad passed\n",
+          "elapsed_s": 0.04
+        }
+      ],
+      "usage": {
+        "completion_tokens": 239,
+        "completion_tokens_details": {
+          "reasoning_tokens": 64,
+          "text_tokens": 239
+        },
+        "prompt_tokens": 1355,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1355
+        },
+        "total_tokens": 1594
+      },
+      "elapsed_s": 3.89
+    },
+    {
+      "round": 5,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "python -c \"\nfrom boolparse import parse_bool\nerr=['','   ','tru','maybe','2','none','True1','true false',None,1,True,[],{},'yes/no']\nfor v in err:\n    try:\n        r=parse_bool(v)\n    except ValueError:\n        continue\n    raise AssertionError('no ValueError for %r -> %r'%(v,r))\nprint('error cases passed:',len(err))\n\""
+          },
+          "ok": true,
+          "result": "exit=0\n(无输出)",
+          "elapsed_s": 0.04
+        }
+      ],
+      "usage": {
+        "completion_tokens": 193,
+        "completion_tokens_details": {
+          "reasoning_tokens": 69,
+          "text_tokens": 193
+        },
+        "prompt_tokens": 1553,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1553
+        },
+        "total_tokens": 1746
+      },
+      "elapsed_s": 3.63
+    },
+    {
+      "round": 6,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "python -c \"print('hello')\" ; python --version"
+          },
+          "ok": true,
+          "result": "exit=0\nhello\n",
+          "elapsed_s": 0.04
+        }
+      ],
+      "usage": {
+        "completion_tokens": 67,
+        "completion_tokens_details": {
+          "reasoning_tokens": 27,
+          "text_tokens": 67
+        },
+        "prompt_tokens": 1700,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1700
+        },
+        "total_tokens": 1767
+      },
+      "elapsed_s": 1.63
+    },
+    {
+      "round": 7,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "python -c \"from boolparse import parse_bool; err=['','   ','tru','maybe','2','none','True1','true false',None,1,True,[],{},'yes/no']; bad=[v for v in err if not _try(v)] if False else []; res=[]; exec('for v in err:\\n try:\\n  parse_bool(v); res.append(v)\\n except ValueError: pass'); print('failed:',res)\""
+          },
+          "ok": true,
+          "result": "exit=0\nfailed: []\n",
+          "elapsed_s": 0.04
+        }
+      ],
+      "usage": {
+        "completion_tokens": 211,
+        "completion_tokens_details": {
+          "reasoning_tokens": 91,
+          "text_tokens": 211
+        },
+        "prompt_tokens": 1760,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1760
+        },
+        "total_tokens": 1971
+      },
+      "elapsed_s": 3.74
+    },
+    {
+      "round": 8,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "python -c \"\nfrom boolparse import parse_bool\nok=['true','TRUE','True','1','yes','YeS',' true ','\\t1\\n','YES']\nbad=['false','FALSE','0','no','No',' false\\n','0 ']\nprint('true ->', [parse_bool(v) for v in ok])\nprint('false ->', [parse_bool(v) for v in bad])\nassert all(parse_bool(v) is True for v in ok)\nassert all(parse_bool(v) is False for v in bad)\nprint('ALL PASSED')\n\""
+          },
+          "ok": true,
+          "result": "exit=0\n(无输出)",
+          "elapsed_s": 0.04
+        }
+      ],
+      "usage": {
+        "completion_tokens": 178,
+        "completion_tokens_details": {
+          "reasoning_tokens": 27,
+          "text_tokens": 178
+        },
+        "prompt_tokens": 1902,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1902
+        },
+        "total_tokens": 2080
+      },
+      "elapsed_s": 3.07
+    },
+    {
+      "round": 9,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "python -c \"from boolparse import parse_bool; ok=['true','TRUE','True','1','yes','YeS',' true ','\\t1\\n','YES']; bad=['false','FALSE','0','no','No',' false\\n','0 ']; print('true:',[parse_bool(v) for v in ok]); print('false:',[parse_bool(v) for v in bad]); assert all(parse_bool(v) is True for v in ok) and all(parse_bool(v) is False for v in bad); print('ALL PASSED')\""
+          },
+          "ok": true,
+          "result": "exit=0\ntrue: [True, True, True, True, True, True, True, True, True]\nfalse: [False, False, False, False, False, False, False]\nALL PASSED\n",
+          "elapsed_s": 0.04
+        }
+      ],
+      "usage": {
+        "completion_tokens": 276,
+        "completion_tokens_details": {
+          "reasoning_tokens": 135,
+          "text_tokens": 276
+        },
+        "prompt_tokens": 2076,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 2076
+        },
+        "total_tokens": 2352
+      },
+      "elapsed_s": 4.34
+    },
+    {
+      "round": 10,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "boolparse.py"
+          },
+          "ok": true,
+          "result": "\"\"\"Simple boolean string parsing with strict validation.\"\"\"\n\n_TRUE_VALUES = frozenset({'true', '1', 'yes'})\n_FALSE_VALUES = frozenset({'false', '0', 'no'})\n\n\ndef parse_bool(s):\n    \"\"\"Parse a string into a bool.\n\n    Surrounding whitespace is stripped and matching is case-insensitive:\n    ``true``/``1``/``yes`` -> ``True``; ``false``/``0``/``no`` -> ``False``.\n\n    Any other input (including the empty string) raises ``ValueError``.\n    \"\"\"\n    if not isinstance(s, str):\n        raise ValueError('expected a string, got {!r}'.format(type(s).__name__))\n\n    value = s.strip().lower()\n\n    if value in _TRUE_VALUES:\n        return True\n    if value in _FALSE_VALUES:\n        return False\n\n    raise ValueError('invalid boolean string: {!r}'.format(s))\n",
+          "elapsed_s": 0.0
+        },
+        {
+          "name": "list_dir",
+          "arguments": {
+            "path": "."
+          },
+          "ok": true,
+          "result": "__pycache__/\nboolparse.py",
+          "elapsed_s": 0.0
+        }
+      ],
+      "usage": {
+        "completion_tokens": 73,
+        "completion_tokens_details": {
+          "reasoning_tokens": 19,
+          "text_tokens": 73
+        },
+        "prompt_tokens": 2279,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048,
+          "text_tokens": 2279
+        },
+        "total_tokens": 2352
+      },
+      "elapsed_s": 1.86
+    },
+    {
+      "round": 11,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "rm -rf __pycache__ && ls -a"
+          },
+          "ok": true,
+          "result": "exit=1\n'rm' is not recognized as an internal or external command,\noperable program or batch file.\n",
+          "elapsed_s": 0.01
+        }
+      ],
+      "usage": {
+        "completion_tokens": 72,
+        "completion_tokens_details": {
+          "reasoning_tokens": 33,
+          "text_tokens": 72
+        },
+        "prompt_tokens": 2564,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176,
+          "text_tokens": 2564
+        },
+        "total_tokens": 2636
+      },
+      "elapsed_s": 1.78
+    },
+    {
+      "round": 12,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "run_command",
+          "arguments": {
+            "command": "rmdir /s /q __pycache__ & dir /b"
+          },
+          "ok": true,
+          "result": "exit=0\nboolparse.py\n",
+          "elapsed_s": 0.01
+        }
+      ],
+      "usage": {
+        "completion_tokens": 53,
+        "completion_tokens_details": {
+          "reasoning_tokens": 11,
+          "text_tokens": 53
+        },
+        "prompt_tokens": 2643,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176,
+          "text_tokens": 2643
+        },
+        "total_tokens": 2696
+      },
+      "elapsed_s": 1.53
+    },
+    {
+      "round": 13,
+      "content": "修复完成。\n\n**改动内容（只修改了 `boolparse.py`，未新增文件，函数名保持 `parse_bool`）：**\n- 原实现 `return s != 'false'` 改为严格解析：先 `strip()` 去首尾空格，再 `lower()` 做大小写无关匹配。\n- 用两个 `frozenset` 常量维护合法值：`{'true','1','yes'}` → `True`，`{'false','0','no'}` → `False`。\n- 其它任何输入（包括空串、纯空格、`'tru'`、`'2'`、`'true false'` 等）抛出 `ValueError`，并带上原始输入便于排查；非字符串类型（如 `None`、`1`、`True`、列表）同样抛 `ValueError`，避免 `AttributeError` 泄漏。\n- 补充了模块与函数的 docstring。\n\n**验证方式：** 用 `python -c` 跑了一组断言（环境是 Windows shell，heredoc 不可用）：\n- 真值组 `['true','TRUE','True','1','yes','YeS',' true ','\\t1\\n','YES']` 全部返回 `True`；\n- 假值组 `['false','FALSE','0','no','No',' false\\n','0 ']` 全部返回 `False`；\n- 异常组 `['','   ','tru','maybe','2','none','True1','true false',None,1,True,[],{},'yes/no']` 全部抛出 `ValueError`，无一漏网（脚本输出 `failed: []` 与 `ALL PASSED`）。\n\n最后清理了测试产生的 `__pycache__` 目录，工作目录中仍只有 `boolparse.py`。",
+      "tool_calls": [],
+      "usage": {
+        "completion_tokens": 416,
+        "completion_tokens_details": {
+          "reasoning_tokens": 18,
+          "text_tokens": 416
+        },
+        "prompt_tokens": 2707,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176,
+          "text_tokens": 2707
+        },
+        "total_tokens": 3123
+      },
+      "elapsed_s": 6.66
+    }
+  ],
+  "usage_total": {
+    "prompt_tokens": 23240,
+    "completion_tokens": 2463,
+    "total_tokens": 25703
+  },
+  "tool_calls": 14,
+  "finished": true,
+  "final_text": "修复完成。\n\n**改动内容（只修改了 `boolparse.py`，未新增文件，函数名保持 `parse_bool`）：**\n- 原实现 `return s != 'false'` 改为严格解析：先 `strip()` 去首尾空格，再 `lower()` 做大小写无关匹配。\n- 用两个 `frozenset` 常量维护合法值：`{'true','1','yes'}` → `True`，`{'false','0','no'}` → `False`。\n- 其它任何输入（包括空串、纯空格、`'tru'`、`'2'`、`'true false'` 等）抛出 `ValueError`，并带上原始输入便于排查；非字符串类型（如 `None`、`1`、`True`、列表）同样抛 `ValueError`，避免 `AttributeError` 泄漏。\n- 补充了模块与函数的 docstring。\n\n**验证方式：** 用 `python -c` 跑了一组断言（环境是 Windows shell，heredoc 不可用）：\n- 真值组 `['true','TRUE','True','1','yes','YeS',' true ','\\t1\\n','YES']` 全部返回 `True`；\n- 假值组 `['false','FALSE','0','no','No',' false\\n','0 ']` 全部返回 `False`；\n- 异常组 `['','   ','tru','maybe','2','none','True1','true false',None,1,True,[],{},'yes/no']` 全部抛出 `ValueError`，无一漏网（脚本输出 `failed: []` 与 `ALL PASSED`）。\n\n最后清理了测试产生的 `__pycache__` 目录，工作目录中仍只有 `boolparse.py`。",
+  "elapsed_total_s": 44.7,
+  "task": "bugfix_010",
+  "category": "bugfix",
+  "passed": true,
+  "check_output": "全部用例通过"
+}

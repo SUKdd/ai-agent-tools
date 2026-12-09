@@ -1,0 +1,10 @@
+{
+  "task": "codegen_002",
+  "category": "codegen",
+  "passed": true,
+  "rounds": 10,
+  "tool_calls": 9,
+  "tokens": 36460,
+  "elapsed_s": 122.5,
+  "check_output": "全部用例通过"
+}
